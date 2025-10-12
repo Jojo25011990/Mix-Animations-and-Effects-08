@@ -1,0 +1,288 @@
+@import "tailwindcss";
+
+@theme {
+	--color-primary-dark: #222;
+	--color-red-primary: #ff1867;
+	--color-blue-primary: #6e91ca;
+
+	--color-red-secondary: #ff0056;
+}
+
+/* Title */
+.title {
+	color: color-mix(in srgb, var(--color-red-secondary) 85%, #000);
+	font-size: calc(1em + 18vw);
+	font-weight: 900;
+	text-shadow: -0.0075em 0.0075em 0
+			color-mix(in srgb, var(--color-red-secondary) 94%, #000),
+		0.005em 0.005em 0
+			color-mix(in srgb, var(--color-red-secondary) 60%, #000),
+		0.01em 0.01em 0 color-mix(in srgb, var(--color-red-secondary) 62%, #000),
+		0.015em 0.015em 0
+			color-mix(in srgb, var(--color-red-secondary) 64%, #000),
+		0.02em 0.02em 0 color-mix(in srgb, var(--color-red-secondary) 66%, #000),
+		0.025em 0.025em 0
+			color-mix(in srgb, var(--color-red-secondary) 68%, #000),
+		0.03em 0.03em 0 color-mix(in srgb, var(--color-red-secondary) 70%, #000),
+		0.035em 0.035em 0
+			color-mix(in srgb, var(--color-red-secondary) 72%, #000),
+		0.04em 0.04em 0 color-mix(in srgb, #fff 72%, var(--color-primary-dark));
+}
+/* End of Title */
+
+/* Second Title */
+.second-title {
+	font-size: calc(1em + 5vw);
+	font-weight: bold;
+	color: transparent;
+	-webkit-text-stroke-color: var(--color-blue-primary);
+	-webkit-text-stroke-width: 3px;
+	position: relative;
+}
+
+.second-title span {
+	position: relative;
+	display: inline-block;
+	color: transparent;
+	opacity: 0;
+	transform: translate(-150px, -50px) rotate(-180deg) scale(3);
+}
+
+.second-title.animate span {
+	animation: revolveScale 0.4s forwards;
+	animation-delay: calc(0.1s * var(--i));
+}
+
+.second-title span:nth-child(4) {
+	margin-left: 10px;
+}
+.second-title span:nth-child(8) {
+	margin-left: 10px;
+}
+
+/* End of Second Title */
+
+/* My Name */
+.my-name {
+	position: relative;
+}
+
+.my-name span {
+	@apply inline-block text-white relative tracking-wide uppercase font-bold;
+
+	font-size: calc(0.5em + 2vw);
+
+	animation: animate 2.2s ease-in-out infinite;
+	animation-delay: calc(0.1s * var(--i));
+}
+
+.my-name.paused span {
+	animation-play-state: paused;
+}
+.my-name.play span {
+	animation-play-state: running;
+}
+
+.my-name::before {
+	content: "";
+	position: absolute;
+	bottom: 0;
+	left: 0;
+
+	width: 0%;
+	height: 0.2em;
+
+	background-color: #fff;
+
+	animation: animate-line 1.5s linear 1s forwards;
+}
+/* End of My Name */
+
+/* Buttons - Pause && Running */
+.btn-pause-running {
+	@apply relative z-20 w-[140px] h-[50px] text-white leading-[50px] text-2xl font-bold uppercase text-center transition-all duration-300 cursor-pointer;
+}
+
+.btn-pause-running span {
+	@apply absolute top-0 left-0 -z-10 w-full h-1/4 bg-white scale-x-0 origin-left transition-all duration-200;
+}
+
+.btn-pause-running span:nth-child(2) {
+	@apply top-1/4 delay-[0.15s];
+}
+
+.btn-pause-running span:nth-child(3) {
+	@apply top-1/2 delay-[0.25s];
+}
+
+.btn-pause-running span:nth-child(4) {
+	@apply top-[75%] delay-[0.35s];
+}
+
+.btn-pause-running:hover,
+.btn-pause-running:active {
+	@apply text-primary-dark delay-[0.45s];
+}
+
+.btn-pause-running:hover span,
+.btn-pause-running:active span {
+	@apply scale-x-100;
+}
+/* End of Buttons - Pause && Running */
+
+/* Headphones */
+.head-00 {
+	position: relative;
+	bottom: 5px;
+
+	width: 133px;
+	height: 180px;
+}
+
+.head-01 {
+	position: relative;
+	left: 2px;
+	width: 130px;
+	height: 100px;
+
+	border: 20px solid var(--color-blue-primary);
+	border-bottom: 0;
+	border-radius: 6rem 6rem 0 0;
+}
+
+.head-02 {
+	background: var(--color-blue-primary);
+	position: absolute;
+	bottom: 10px;
+	left: 2px;
+	width: 60px;
+	height: 70px;
+	border-radius: 0 2rem 3rem 3rem;
+}
+
+.head-03 {
+	background: var(--color-blue-primary);
+	position: absolute;
+	bottom: 10px;
+	right: 1px;
+	width: 60px;
+	height: 70px;
+	border-radius: 2rem 0 3rem 3rem;
+}
+/* End of Headphones */
+
+/* Form */
+
+.form-heading span {
+	opacity: 0;
+	transform: scale(0);
+}
+
+.form-heading.animate span {
+	animation: animate-form-heading 2s linear infinite;
+	animation-delay: calc(0.1s * var(--i));
+}
+
+.form-message span {
+	opacity: 0;
+	transform: translateY(-100px) rotate(15deg) scale(0);
+}
+
+.form-message.animate span {
+	animation: animate-form-message 2s linear forwards;
+	animation-delay: calc(0.05s * var(--i));
+}
+
+input:focus,
+textarea:focus {
+	border-color: var(--color-blue-primary);
+}
+
+.send-message-box:hover {
+	border-color: var(--color-blue-primary);
+}
+
+/* Error Messages */
+.error-message {
+	position: relative;
+}
+
+.error-message span {
+	position: relative;
+	display: inline-block;
+	opacity: 0;
+	transform: translate(-150px, -50px) rotate(-180deg) scale(3);
+
+	transition: 0.3s all;
+	transition-delay: calc(0.06s * var(--i));
+}
+
+.error-message.active span {
+	transform: translate(0) rotate(0) scale(1);
+	opacity: 1;
+}
+/* End of Error Messages */
+/* End of Form */
+
+/* Keyframes Animations */
+@keyframes revolveScale {
+	60% {
+		transform: translate(20px, 20px) rotate(30deg) scale(0.3);
+	}
+
+	100% {
+		transform: translate(0) rotate(0) scale(1);
+		opacity: 1;
+	}
+}
+
+@keyframes animate-line {
+	to {
+		width: 100%;
+	}
+}
+
+@keyframes animate {
+	0%,
+	40%,
+	100% {
+		transform: translateY(0);
+	}
+
+	20% {
+		transform: translateY(-1em);
+	}
+}
+
+@keyframes animate-form-heading {
+	0%,
+	30%,
+	100% {
+		opacity: 0;
+		filter: blur(20px);
+		transform: translateY(-50px) rotate(15deg) scale(0);
+	}
+
+	50% {
+		opacity: 1;
+		filter: blur(0px);
+		transform: translateY(0) rotate(0deg) scale(1);
+	}
+}
+
+@keyframes animate-form-message {
+	0%,
+	30%,
+	70% {
+		opacity: 0;
+		filter: blur(40px);
+		transform: translateY(-100px) rotate(15deg) scale(0);
+	}
+
+	100% {
+		opacity: 1;
+		filter: blur(0px);
+		transform: translateY(0) rotate(0deg) scale(1);
+	}
+}
+/* End of Keyframes Animations */
