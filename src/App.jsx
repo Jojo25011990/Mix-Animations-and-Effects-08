@@ -34,7 +34,7 @@ const App = () => {
 
 			{/* Section 03 */}
 			<section className="w-full h-screen flex items-center justify-center bg-primary-dark gap-10 px-10">
-				<div className="w-full max-w-[1110px] flex justify-between gap-5">
+				<div className="w-full max-w-[1110px] flex justify-between gap-5 form-wrapper">
 					<FormContent />
 					<SimpleForm />
 				</div>

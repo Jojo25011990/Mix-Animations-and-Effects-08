@@ -286,3 +286,34 @@ textarea:focus {
 	}
 }
 /* End of Keyframes Animations */
+
+/* Media Query */
+@media (max-width: 980px) {
+	.form-wrapper {
+		@apply flex-col items-center;
+	}
+}
+@media (max-width: 500px) {
+	body section:last-child {
+		@apply px-2;
+	}
+
+	.form-wrapper div,
+	.form-wrapper form {
+		@apply px-0;
+	}
+
+	.form-heading,
+	.form-message {
+		@apply text-center;
+	}
+
+	.form-heading span {
+		@apply text-5xl;
+	}
+
+	.form-message span {
+		@apply text-base;
+	}
+}
+/* End of Media Query */
